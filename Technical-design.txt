@@ -1,0 +1,55 @@
+@project Analyze this entire Git repository (including build files, configuration files, CI/CD pipelines, entry points, controllers/handlers, services, repositories, and tests) and generate a comprehensive Technical Design Document (TDD) in Markdown format.
+
+Base every section strictly on the actual code, classes, packages, and configurations found in this project. Reference specific file paths, class names, and config keys wherever applicable.
+
+Include the following sections:
+
+1. **Architecture Overview**
+   - High-level architectural pattern (e.g., layered monolith, microservices, event-driven, hexagonal) and core design principles.
+   - Tech stack summary (languages, frameworks, runtime versions, databases, messaging brokers, build tools).
+   - High-level directory/package structure and responsibility of each module.
+
+2. **Component Diagram**
+   - A Mermaid (`mermaid`) `graph TD` or `C4Component` diagram illustrating internal modules/services, data stores, and external systems.
+   - Brief description of each component's responsibility and how they interact.
+
+3. **Data Flow**
+   - End-to-end walkthrough of the primary read and write flows from entry point to persistence and response.
+   - A Mermaid `sequenceDiagram` showing the main request/event lifecycle across layers/components.
+   - Key data models/entities and how data is transformed across boundaries (DTOs, domain models, DB entities).
+
+4. **Interfaces**
+   - **Inbound Interfaces:** REST/GraphQL endpoints, gRPC definitions, CLI commands, or message consumers (include paths/topics, HTTP methods, request/response payloads, and status codes).
+   - **Outbound Interfaces:** External APIs, databases, caches, and event producers.
+   - Key internal service interfaces/contracts.
+
+5. **Security**
+   - Authentication and authorization mechanisms (e.g., OAuth2, JWT, Spring Security filters, RBAC).
+   - Input validation, sanitization, and error handling practices.
+   - Secrets/credentials management, encryption in transit/at rest, and any visible security gaps.
+
+6. **Performance Considerations**
+   - Concurrency/threading model, connection pooling, and async processing.
+   - Caching strategies, database query patterns, pagination, and batching.
+   - Potential bottlenecks, single points of failure, and scalability limits based on the current implementation.
+
+7. **Dependencies**
+   - **Build & Library Dependencies:** Key third-party libraries and versions from build files (e.g., `pom.xml`, `build.gradle`, `package.json`, `requirements.txt`).
+   - **Infrastructure & External Dependencies:** Databases, caches, message queues, cloud services, and third-party APIs required to run the project.
+   - **Internal Module Dependencies:** Inter-module coupling in multi-module setups.
+
+8. **Assumptions**
+   - Explicit list of technical, operational, and business assumptions inferred from the code and configuration (e.g., expected traffic/data volume, upstream data quality, network reliability, environment provisioning, idempotency expectations, or deployment topology).
+   - Clearly distinguish between behaviors enforced in code versus implicit assumptions that lack runtime guards.
+
+9. **Risks**
+   - Architectural, operational, security, and data-integrity risks identified in the codebase (e.g., unhandled failure modes, missing circuit breakers/retries, schema drift, race conditions, tight external coupling).
+   - Present risks in a structured table with **Risk Description**, **Affected Component/File**, **Likelihood (Low/Medium/High)**, and **Impact (Low/Medium/High)**.
+
+10. **Technical Debt**
+    - Codebase-specific debt items such as outdated or end-of-life dependencies, hardcoded configurations, duplicated logic, overly complex/monolithic classes, missing or weak unit/integration test coverage, suppressed warnings, and `TODO`/`FIXME` markers.
+    - Categorize by area (Code Quality, Testing, Dependencies, Configuration/Infra).
+
+11. **Mitigation Recommendations**
+    - Actionable, prioritized recommendations mapped directly to the **Risks** and **Technical Debt** identified above.
+    - Group into **Short-Term / Quick Wins** (low effort, immediate risk reduction) and **Medium-to-Long-Term Improvements** (refactoring, architectural upgrades, observability/resilience additions), citing the exact files or modules to modify.
